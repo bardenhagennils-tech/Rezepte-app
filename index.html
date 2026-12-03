@@ -258,8 +258,11 @@
 </nav>
 <script>
 const REPO = { owner: 'bardenhagennils-tech', repo: 'Rezepte-' };
-const APP_VERSION = 'v20-cooked';
+const APP_VERSION = 'v20b-diag';
 document.getElementById('appVer').textContent = 'App ' + APP_VERSION;
+// Diagnose: JS-Fehler als Toast sichtbar machen
+window.addEventListener('error', e => { try { toast('⚠️ Fehler: ' + (e.message || 'unbekannt')); } catch (_) {} });
+window.addEventListener('unhandledrejection', e => { try { toast('⚠️ Promise: ' + ((e.reason && e.reason.message) || e.reason || 'unbekannt')); } catch (_) {} });
 const KAT = ['Vorspeise','Hauptgericht','Nachtisch','Backen','Getränke','Salat','Suppe','Beilage','Frühstück','Soße','Sonstiges'];
 const RKEY = 'rezepte-cache-v2', TKEY = 'gh-token', OKEY = 'rezepte-outbox';
 let RECIPES = [], SHAS = {}, open = null, portions = 0, doneSteps = new Set(), newImage = null, editFile = null, editBild = '';
