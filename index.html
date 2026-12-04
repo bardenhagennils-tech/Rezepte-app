@@ -258,10 +258,10 @@
 </nav>
 <script>
 const REPO = { owner: 'bardenhagennils-tech', repo: 'Rezepte-' };
-const APP_VERSION = 'v20b-diag';
+const APP_VERSION = 'v20c-diag';
 document.getElementById('appVer').textContent = 'App ' + APP_VERSION;
 // Diagnose: JS-Fehler als Toast sichtbar machen
-window.addEventListener('error', e => { try { toast('⚠️ Fehler: ' + (e.message || 'unbekannt')); } catch (_) {} });
+window.addEventListener('error', e => { try { toast('⚠️ ' + (e.message || 'Fehler') + (e.lineno ? ' [Zeile ' + e.lineno + ':' + e.colno + ']' : ''), 8000); console.error('DIAG', e); } catch (_) {} });
 window.addEventListener('unhandledrejection', e => { try { toast('⚠️ Promise: ' + ((e.reason && e.reason.message) || e.reason || 'unbekannt')); } catch (_) {} });
 const KAT = ['Vorspeise','Hauptgericht','Nachtisch','Backen','Getränke','Salat','Suppe','Beilage','Frühstück','Soße','Sonstiges'];
 const RKEY = 'rezepte-cache-v2', TKEY = 'gh-token', OKEY = 'rezepte-outbox';
