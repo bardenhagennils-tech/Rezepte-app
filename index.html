@@ -139,7 +139,7 @@
       <p style="margin-top:0;font-size:.9rem"><b>🤖 KI-Import</b>: Rezept-Text einfügen, mehrere Screenshots auswählen oder einen Link einfügen (z. B. Dr. Oetker oder Instagram) – die KI liest es aus und füllt das Formular. Kombinieren ist erlaubt. Danach prüfen und unten speichern.</p>
       <label style="display:block;font-size:.82rem;color:var(--muted);margin:.4rem 0 .2rem">Rezept-Text (z. B. aus Instagram kopieren)</label>
       <textarea id="iText" placeholder="Titel, Zutaten, Zubereitung …" style="width:100%;min-height:7em;border:1px solid var(--line);border-radius:8px;font-size:16px;font-family:inherit;padding:.55rem .7rem"></textarea>
-            <label style="display:block;font-size:.82rem;color:var(--muted);margin:.5rem 0 .2rem">Link (optional, z. B. Dr. Oetker oder Instagram)</label>
+      <label style="display:block;font-size:.82rem;color:var(--muted);margin:.5rem 0 .2rem">Link (optional, z. B. Dr. Oetker oder Instagram)</label>
       <input id="iUrl" type="url" inputmode="url" placeholder="https:// …" style="width:100%;border:1px solid var(--line);border-radius:8px;font-size:16px;padding:.55rem .7rem">
       <label style="display:block;font-size:.82rem;color:var(--muted);margin:.5rem 0 .2rem">Fotos/Screenshots (mehrere möglich)</label>
       <input id="iPic" type="file" accept="image/*" multiple style="font-size:.85rem">
@@ -164,7 +164,7 @@
       <input id="nPortBezug" placeholder="Portionen oder Stück">
       <label>Quelle (freiwillig)</label>
       <input id="nQuelleT">
-      <label>Rezept-Foto (optional, wird als assets/&lt;name&gt;.jpg ins Repo hochgeladen)</label>
+      <label>Rezept-Foto (optional, wird komprimiert in der Datenbank gespeichert)</label>
       <div style="display:flex;gap:.4rem;flex-wrap:wrap">
         <button type="button" id="nPicCam" style="padding:.55rem .8rem;border:none;border-radius:8px;background:var(--accent);color:#fff;font-size:.9rem;cursor:pointer">📷 Foto machen</button>
         <button type="button" id="nPicGal" style="padding:.55rem .8rem;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:.9rem;cursor:pointer">🖼 Aus Galerie</button>
@@ -177,9 +177,9 @@
       <textarea id="nZut" required></textarea>
       <label>Zubereitung * (ein Schritt pro Zeile)</label>
       <textarea id="nZub" required></textarea>
-      <label>Notizen &amp; Tipps (freiwillig, auf GitHub sichtbar)</label>
+      <label>Notizen &amp; Tipps (freiwillig)</label>
       <textarea id="nNot" placeholder="Nährwerte, Tipps, Varianten …"></textarea>
-      <p class="hint">Gespeichert wird als Datei <code>recipes/&lt;titel&gt;.md</code> nach FORMAT.md direkt auf <code>main</code>. Mit Internet wird sofort committet; offline wird es lokal gepuffert und automatisch später hochgeladen.</p>
+      <p class="hint">Gespeichert wird direkt in deiner Haushalt-Cloud (D1-Datenbank). Offline wird es lokal gepuffert und automatisch später hochgeladen.</p>
       <button class="primary" id="nSubmit">Rezept speichern</button>
       <button type="button" id="nCancel" style="display:none;width:100%;margin-top:.5rem;padding:.6rem;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:.95rem;cursor:pointer">Bearbeiten abbrechen</button>
       <div class="msg" id="nMsg"></div>
@@ -200,7 +200,7 @@
       <button id="planClear" style="padding:.7rem .9rem;border:none;border-radius:10px;background:#8a837a;color:#fff;font-size:.95rem;cursor:pointer">Plan leeren</button>
     </div>
     <button id="planAI" style="width:100%;margin-top:.5rem;padding:.7rem;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:.95rem;cursor:pointer">🤖 Woche planen (KI)</button>
-    <p class="hint" style="margin-top:.7rem">Der Plan wird über das Rezept-Repo (Datei plan/wochenplan.json) mit allen Nutzern synchronisiert, die einen GitHub-Zugang zum Repo haben: Änderungen werden beim Öffnen des Plan-Tabs automatisch hoch- und runtergeladen. „Plan auf die Einkaufsliste“ addiert die Zutaten aller Gerichte der angezeigten Woche. Mit ‹ › zwischen Kalenderwochen blättern, „🤖 Woche planen“ füllt die Woche per KI.</p>
+    <p class="hint" style="margin-top:.7rem">Der Plan wird über deinen Haushalt-Account (Cloudflare D1) mit allen Geräten synchronisiert. „Plan auf die Einkaufsliste“ addiert die Zutaten aller Gerichte der angezeigten Woche.</p>
   </div>
   <div class="tab" id="tab-shop">
     <h2 style="margin:.3rem 0">🛒 Einkaufsliste</h2>
@@ -215,20 +215,10 @@
   <div class="tab" id="tab-set">
     <h2 style="margin:.3rem 0">Einstellungen</h2>
     <div class="setcard">
-      <p style="margin-top:0;font-size:.9rem"><b>GitHub-Token</b>: nötig fürs Laden der Rezepte und für neue Rezepte.<br>
-      Empfohlen: <b>Fine-grained PAT</b>, Zugriff nur auf das Repo <b>Rezepte-</b>, Berechtigung <b>Contents: Read and write</b>.</p>
-      <ol>
-        <li>GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens</li>
-        <li>„Generate new token“, Repository access: <b>Only select repositories → Rezepte-</b></li>
-        <li>Permissions → <b>Contents: Read and write</b> → Generate</li>
-      </ol>
-      <p><a class="linkreset" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Token bei GitHub erstellen →</a></p>
-      <input id="sToken" type="password" placeholder="github_pat_…" autocomplete="off">
-      <button id="sSave">Token lokal speichern</button>
-      <button id="sDel" class="gray">Token löschen</button>
+      <p style="margin-top:0;font-size:.9rem"><b>Cloud-Anmeldung</b>: Erfolgt automatisch über die <b>Vorräte-App</b> (gemeinsamer Login-Token <code>vorraete-acc-token-v1</code> auf derselben Domain).</p>
     </div>
     <div class="setcard">
-      <p style="margin-top:0;font-size:.9rem"><b>🤖 Gemini-API-Key</b> – nötig für den KI-Import im „Neu“-Tab. Nur lokal auf diesem Gerät gespeichert. Kostenloser Key unter <a class="linkreset" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com → API-Keys (Free Tier)</a>.</p>
+      <p style="margin-top:0;font-size:.9rem"><b>🤖 Gemini-API-Key</b> – nötig für den KI-Import im „Neu“-Tab. Nur lokal auf diesem Gerät gespeichert. Kostenloser Key unter <a class="linkreset" href="[https://aistudio.google.com/apikey](https://aistudio.google.com/apikey)" target="_blank" rel="noopener">aistudio.google.com → API-Keys (Free Tier)</a>.</p>
       <input id="sMist" type="password" placeholder="Gemini-API-Key (AIza…)" autocomplete="off">
       <button id="mSave">Key lokal speichern</button>
       <button id="mDel" class="gray">Key löschen</button>
@@ -241,10 +231,9 @@
     <div class="setcard">
       <p style="margin-top:0;font-size:.85rem;color:var(--muted)">
         Rezepte lokal gespeichert: <b id="nCount">–</b><br>
-        Offline gepufferte Rezepte (noch nicht committet): <b id="nOutbox">0</b>
+        Offline gepufferte Rezepte (noch nicht hochgeladen): <b id="nOutbox">0</b>
       </p>
-      <button class="linkreset" id="syncNow">Jetzt mit dem Repo abgleichen →</button><br><br>
-      <a href="https://github.com/bardenhagennils-tech/Rezepte-" target="_blank" rel="noopener">Rezept-Repo auf GitHub</a>
+      <button class="linkreset" id="syncNow">Jetzt mit der Cloud abgleichen →</button>
     </div>
   </div>
 </main>
@@ -257,23 +246,25 @@
   <button id="btnSetTab" onclick="go('set')">⚙️<span class="lbl">Mehr</span></button>
 </nav>
 <script>
-const REPO = { owner: 'bardenhagennils-tech', repo: 'Rezepte-' };
-const APP_VERSION = 'v21-openfix';
+const API_BASE = '[https://haushaltapp-backend.bardenhagen-nils.workers.dev](https://haushaltapp-backend.bardenhagen-nils.workers.dev)';
+const AUTH_KEY = 'vorraete-acc-token-v1';
+const APP_VERSION = 'v22-d1';
 document.getElementById('appVer').textContent = 'App ' + APP_VERSION;
-// Diagnose: JS-Fehler als Toast sichtbar machen
 window.addEventListener('error', e => { try { toast('⚠️ ' + (e.message || 'Fehler') + (e.lineno ? ' [Zeile ' + e.lineno + ':' + e.colno + ']' : ''), 8000); console.error('DIAG', e); } catch (_) {} });
 window.addEventListener('unhandledrejection', e => { try { toast('⚠️ Promise: ' + ((e.reason && e.reason.message) || e.reason || 'unbekannt')); } catch (_) {} });
+
 const KAT = ['Vorspeise','Hauptgericht','Nachtisch','Backen','Getränke','Salat','Suppe','Beilage','Frühstück','Soße','Sonstiges'];
-const RKEY = 'rezepte-cache-v2', TKEY = 'gh-token', OKEY = 'rezepte-outbox';
-let RECIPES = [], SHAS = {}, open = null, portions = 0, doneSteps = new Set(), newImage = null, editFile = null, editBild = '';
+const RKEY = 'rezepte-cache-v2', OKEY = 'rezepte-outbox';
+let RECIPES = [], open = null, portions = 0, doneSteps = new Set(), newImage = null, editFile = null, editBild = '';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 function toast(t) { const el = $('toast'); el.textContent = t; el.style.opacity = 1; clearTimeout(el._t); el._t = setTimeout(() => el.style.opacity = 0, 2600); }
 function api(path, extra) {
-  return fetch('https://api.github.com' + path, Object.assign({
-    headers: { Authorization: 'Bearer ' + localStorage.getItem(TKEY), Accept: 'application/vnd.github+json' }
-  }, extra || {}));
+  const token = localStorage.getItem(AUTH_KEY);
+  const headers = Object.assign({ 'Content-Type': 'application/json' }, (extra && extra.headers) || {});
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+  return fetch(API_BASE + path, Object.assign({}, extra || {}, { headers }));
 }
 
 /* ---------- Lokal: Cache + Offline-Outbox ---------- */
@@ -303,56 +294,38 @@ function mdToRecipe(file, text) {
 }
 function bildUrl(b) {
   if (!b) return '';
-  if (/^https?:/i.test(b)) return b;
-  return 'https://raw.githubusercontent.com/' + REPO.owner + '/' + REPO.repo + '/main/' + String(b).replace(/^\//, '');
+  if (/^(https?:|data:)/i.test(b)) return b;
+  return '[https://raw.githubusercontent.com/bardenhagennils-tech/Rezepte-/main/](https://raw.githubusercontent.com/bardenhagennils-tech/Rezepte-/main/)' + String(b).replace(/^\//, '');
 }
-function saveCache() { localStorage.setItem(RKEY, JSON.stringify({ recipes: RECIPES, shas: SHAS, t: Date.now() })); }
-function loadCache() { try { const c = JSON.parse(localStorage.getItem(RKEY) || 'null'); if (c && c.recipes) return c; } catch (e) {} return { recipes: [], shas: {} }; }
+function saveCache() { localStorage.setItem(RKEY, JSON.stringify({ recipes: RECIPES, t: Date.now() })); }
+function loadCache() { try { const c = JSON.parse(localStorage.getItem(RKEY) || 'null'); if (c && c.recipes) return c; } catch (e) {} return { recipes: [] }; }
 function outbox() { try { return JSON.parse(localStorage.getItem(OKEY) || '[]'); } catch (e) { return []; } }
 function outboxSave(v) { localStorage.setItem(OKEY, JSON.stringify(v)); updateStats(); }
 
-/* ---------- Sync mit dem Repo (GitHub-API) ---------- */
+/* ---------- Sync mit D1 via Cloudflare Worker ---------- */
 let syncing = false;
 let flushing = Promise.resolve();
 async function sync(fromUser) {
   if (syncing) return;
-  const token = localStorage.getItem(TKEY);
-  if (!token) { $('sync').textContent = '⚠️ Kein Token – unter „Mehr → Einstellungen“ hinterlegen (Offline-Modus aktiv)'; return; }
+  const token = localStorage.getItem(AUTH_KEY);
+  if (!token) { $('sync').textContent = '⚠️ Nicht angemeldet – erst in der Vorräte-App einloggen'; return; }
   syncing = true;
   $('sync').textContent = '⏳ Synchronisiere …';
   try {
-    const dir = await api(`/repos/${REPO.owner}/${REPO.repo}/contents/recipes?ref=main`);
-    if (!dir.ok) throw new Error('GitHub ' + dir.status + (dir.status === 401 ? ' (Token ungültig?)' : ''));
-    const entries = (await dir.json()).filter(e => e.type === 'file' && e.name.endsWith('.md'));
-    const fresh = await Promise.all(entries.filter(e => SHAS[e.path] !== e.sha).map(async e => {
-      const r = await api(`/repos/${REPO.owner}/${REPO.repo}/contents/${e.path}?ref=main`,
-        { headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github.raw' } });
-      return { path: e.path, sha: e.sha, text: await r.text() };
-    }));
-    if (fresh.length) {
-      const all = [];
-      for (const e of entries) {
-        const hit = fresh.find(f => f.path === e.path);
-        let text;
-        if (hit) text = hit.text;
-        else text = localStorage.getItem('md:' + e.path) || '';
-        if (!text) continue;
-        localStorage.setItem('md:' + e.path, text);
-        all.push(mdToRecipe(e.name, text));
-      }
-      RECIPES = all;
-      SHAS = {}; entries.forEach(e => SHAS[e.path] = e.sha);
-      saveCache();
-      RECIPES.forEach(r => { if (r.bild) fetch(bildUrl(r.bild), { mode: 'no-cors' }).catch(() => {}); });
-      if (open !== null) show(null);
-      else renderGrid();
-      toast('Rezepte aktualisiert ✅');
-    }
-    $('sync').textContent = '🔄 Sync: ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+    const r = await api('/api/data/plan');
+    if (r.status === 401) throw new Error('Anmeldung abgelaufen (Vorräte-App öffnen)');
+    if (!r.ok) throw new Error('Server ' + r.status);
+    const json = await r.json();
+    const list = (json.data && Array.isArray(json.data.items)) ? json.data.items : [];
+    RECIPES = list.map(it => ({ ...it, id: it.id || it.key }));
+    saveCache();
+    if (open !== null) show(null);
+    else renderGrid();
+    $('sync').textContent = '🔄 Sync (D1): ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
     flushing = flushing.then(() => flushOutbox());
     await flushing;
   } catch (e) {
-    $('sync').textContent = RECIPES.length ? '📴 Offline – lokale Rezepte (' + RECIPES.length + ')' : '⚠️ Sync fehlgeschlagen: ' + e.message;
+    $('sync').textContent = RECIPES.length ? '📴 Offline – lokale Rezepte (' + RECIPES.length + ')' : '⚠️ Sync: ' + e.message;
     if (fromUser) toast('Sync-Problem: ' + e.message);
   }
   syncing = false;
@@ -366,11 +339,10 @@ window.addEventListener('online', () => { flushing = flushing.then(() => flushOu
 window.addEventListener('DOMContentLoaded', () => {
   KAT.forEach(k => { $('fKat').insertAdjacentHTML('beforeend', `<option>${k}</option>`); $('nKat').insertAdjacentHTML('beforeend', `<option>${k}</option>`); });
   const c = loadCache();
-  RECIPES = c.recipes; SHAS = c.shas || {};
+  RECIPES = c.recipes || [];
   renderGrid(); refreshTags(); updateStats();
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
-    // Wenn ein neuer Service Worker die Kontrolle übernimmt (App-Update), einmal neu laden
     if (navigator.serviceWorker.controller) {
       let reloaded = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -379,20 +351,17 @@ window.addEventListener('DOMContentLoaded', () => {
         location.reload();
       });
     }
-    // Update-Check auch bei jedem Wiederkehren in die App
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {});
       }
     });
   }
-  // Android „Teilen“ → Rezepte-App: Text/Link in den KI-Import übernehmen
   try {
     const sp = new URLSearchParams(location.search);
     const sText = sp.get('text') || '', sUrl = sp.get('url') || '', sTitle = sp.get('title') || '';
     if (sText || sUrl || sTitle) {
       go('new');
-      // Link kann je nach App im url-Parameter ODER im Text stecken (z. B. Instagram)
       let body = ((sTitle ? sTitle + '\n' : '') + sText).trim();
       let link = /^https?:/i.test(sUrl) ? sUrl : '';
       if (!link) {
@@ -407,7 +376,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }
   } catch (e) {}
   userInit();
-  if (localStorage.getItem(TKEY)) sync();
+  if (localStorage.getItem(AUTH_KEY)) sync();
 });
 function updateStats() {
   $('nOutbox').textContent = outbox().length;
@@ -521,7 +490,7 @@ function renderGrid() {
   $('stats').textContent = RECIPES.length ? `${rs.length} von ${RECIPES.length} Rezepten` : '';
   $('grid').innerHTML = RECIPES.length === 0
     ? `<div class="card" style="cursor:default"><p>Noch keine Rezepte lokal gespeichert.</p>
-       <p class="hint">Token hinterlegen („Mehr → Einstellungen“) und dann automatisch synchronisieren lassen.</p></div>`
+       <p class="hint">In der Vorräte-App anmelden und oben auf „Sync“ tippen.</p></div>`
     : (rs.map(r => `<div class="card" onclick="show(${RECIPES.indexOf(r)})">
         <button class="cardfav${isFav(r.id) ? ' on' : ''}" onclick="event.stopPropagation();toggleFav('${r.id}')" title="Favorit">${isFav(r.id) ? "🧡" : "🤍"}</button>
         <button class="cardcook${isCooked(r.id) ? ' on' : ''}" onclick="event.stopPropagation();toggleCooked('${r.id}')" title="Schon gekocht">${isCooked(r.id) ? "✅" : "🍳"}</button>
@@ -654,13 +623,13 @@ function randomRecipe() {
 const M_KEY = 'gemini-key';
 function mistralKey() { return (localStorage.getItem(M_KEY) || '').trim(); }
 const GEMINI_MODEL = 'gemini-2.5-flash';
-const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent';
-const KAT_LIST = ['Vorspeise','Hauptgericht','Nachtisch','Backen','Get\u00e4nke','Salat','Suppe','Beilage','Fr\u00fchst\u00fcck','So\u00dfe','Sonstiges'];
+const GEMINI_URL = '[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)' + GEMINI_MODEL + ':generateContent';
+const KAT_LIST = ['Vorspeise','Hauptgericht','Nachtisch','Backen','Getränke','Salat','Suppe','Beilage','Frühstück','Soße','Sonstiges'];
 const AI_SYSTEM = [
 'Du bist ein Rezept-Ausleser. Extrahiere aus dem gegebenen Rezept (Text oder Foto) exakt die Daten im JSON-Format. Regeln:',
-'- Gib NUR ein JSON-Objekt zur\u00fcck, keine Erkl\u00e4rungen.',
-'- Felder: title (String), kategorie (eines von: ' + KAT_LIST.join(', ') + '), tags (Array, max 5, kleingeschrieben, ohne Umlaute, Bindestrich statt Leerzeichen, z. B. "vegetarisch", "ofen", "meal-prep"), zeit_min (Zahl, Gesamtzeit, sch\u00e4tzen falls unklar), portionen (Zahl, sch\u00e4tzen falls unklar), portionen_bezug ("Portionen" oder "St\u00fcck"), schwierigkeit ("leicht"|"mittel"|"anspruchsvoll"), quelle (String oder ""), zutaten (Array von Strings, jeder im Format "- MENGE EINHEIT ZUTAT", z. B. "- 500 g Kartoffeln", "- 1/2 tl Salz", "- 2 gro\u00dfe Zwiebeln"; Einheiten: g, kg, ml, l, el, tl, prise(n), pkg, becher, dose(n), bund, zehe(n), st\u00fccke), zubereitung (Array von Strings, ein Schritt pro Eintrag ohne Nummerierung), notizen (Array von Strings, Tipps/N\u00e4hrwerte; leer falls keine).',
-'- Inhalt 1:1 aus der Quelle \u00fcbernehmen, nichts erfinden. Unklare Mengen als "- ZUTAT (nach Geschmack)" ohne Zahl.',
+'- Gib NUR ein JSON-Objekt zurück, keine Erklärungen.',
+'- Felder: title (String), kategorie (eines von: ' + KAT_LIST.join(', ') + '), tags (Array, max 5, kleingeschrieben, ohne Umlaute, Bindestrich statt Leerzeichen, z. B. "vegetarisch", "ofen", "meal-prep"), zeit_min (Zahl, Gesamtzeit, schätzen falls unklar), portionen (Zahl, schätzen falls unklar), portionen_bezug ("Portionen" oder "Stück"), schwierigkeit ("leicht"|"mittel"|"anspruchsvoll"), quelle (String oder ""), zutaten (Array von Strings, jeder im Format "- MENGE EINHEIT ZUTAT", z. B. "- 500 g Kartoffeln", "- 1/2 tl Salz", "- 2 große Zwiebeln"; Einheiten: g, kg, ml, l, el, tl, prise(n), pkg, becher, dose(n), bund, zehe(n), stücke), zubereitung (Array von Strings, ein Schritt pro Eintrag ohne Nummerierung), notizen (Array von Strings, Tipps/Nährwerte; leer falls keine).',
+'- Inhalt 1:1 aus der Quelle übernehmen, nichts erfinden. Unklare Mengen als "- ZUTAT (nach Geschmack)" ohne Zahl.',
 '- anteilig: Feuer/Emoji/Kommentare weg, nur das Rezept.',
 '- Bei mehreren Fotos oder Text+Fotos stammt alles aus derselben Quelle: zu EINEM Rezept zusammenführen (z. B. Zutaten aus dem einen Bild, Zubereitung aus dem anderen). Bei einer URL zuerst den Seiteninhalt abrufen und nur daraus extrahieren, nichts erfinden.'
 ].join('\n');
@@ -695,7 +664,7 @@ function downscaleImage(file) {
   });
 }
 async function aiImport() {
-  if (!mistralKey()) { aiMsg('Kein Gemini-API-Key hinterlegt. Kostenlos erstellen: aistudio.google.com/apikey, dann unter „Mehr → Einstellungen“ speichern.', false); return; }
+  if (!mistralKey()) { aiMsg('Kein Gemini-API-Key hinterlegt. Kostenlos erstellen: [aistudio.google.com/apikey](https://aistudio.google.com/apikey), dann unter „Mehr → Einstellungen“ speichern.', false); return; }
   const text = $('iText').value.trim();
   const url = $('iUrl').value.trim();
   const files = Array.from($('iPic').files || []);
@@ -778,9 +747,9 @@ $('mSave').addEventListener('click', () => {
   toast('Gemini-Key gespeichert');
 });
 $('mDel').addEventListener('click', () => { localStorage.removeItem(M_KEY); toast('Gemini-Key gelöscht'); });
-/* ---------- Wochenplan (v3: Kalenderwochen + KI-Wochenplaner) ---------- */
+
+/* ---------- Wochenplan (v3: Kalenderwochen + D1 Sync) ---------- */
 const PLAN_KEY = 'rezepte-plan-v3';
-const PLAN_FILE = 'plan/wochenplan.json';
 const DAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 let planDirty = false, planBusy = false, planWeek = weekKey(new Date());
 function weekKey(d) {
@@ -802,18 +771,7 @@ function weekLabel(k) {
 }
 function planData() {
   try { const p = JSON.parse(localStorage.getItem(PLAN_KEY) || 'null'); if (p && p.plans) return p; } catch (e) {}
-  const plans = {};
-  try {
-    const v2 = JSON.parse(localStorage.getItem('rezepte-plan-v2') || 'null');
-    if (v2 && Array.isArray(v2.entries)) plans[planWeek] = v2.entries;
-    else {
-      const v1 = JSON.parse(localStorage.getItem('rezepte-plan-v1') || '{}');
-      const es = [];
-      Object.keys(v1).forEach(d => { if (v1[d] && v1[d].id) es.push({ day: +d, time: '', id: v1[d].id }); });
-      if (es.length) plans[planWeek] = es;
-    }
-  } catch (e) {}
-  return { updatedAt: 0, plans: plans };
+  return { updatedAt: 0, plans: {} };
 }
 function planSaveLocal(p) {
   Object.keys(p.plans).forEach(k => { if (!(p.plans[k] || []).length) delete p.plans[k]; });
@@ -836,7 +794,7 @@ function renderPlan() {
   const p = planData();
   if (p.updatedAt === 0 && Object.keys(p.plans).some(k => (p.plans[k] || []).length)) planSaveLocal(p);
   $('planWeekLabel').textContent = weekLabel(planWeek);
-  if (!RECIPES.length) { $('planRows').innerHTML = '<div class="empty">Noch keine Rezepte geladen. Erst mit dem Repo synchronisieren.</div>'; return; }
+  if (!RECIPES.length) { $('planRows').innerHTML = '<div class="empty">Noch keine Rezepte geladen. Erst mit der Cloud synchronisieren.</div>'; return; }
   const es = p.plans[planWeek] || [];
   $('planRows').innerHTML = DAYS.map((d, i) => {
     const idxs = es.map((e, idx) => ({ e: e, idx: idx })).filter(x => x.e.day === i)
@@ -854,17 +812,14 @@ function renderPlan() {
   }).join('');
 }
 async function planPull() {
-  if (planBusy || planDirty) return;
-  const token = localStorage.getItem(TKEY);
-  if (!token || !navigator.onLine) return;
+  if (planBusy || planDirty || !localStorage.getItem(AUTH_KEY) || !navigator.onLine) return;
   planBusy = true;
   try {
-    const r = await api('/repos/' + REPO.owner + '/' + REPO.repo + '/contents/' + PLAN_FILE + '?ref=main',
-      { headers: { Accept: 'application/vnd.github.raw' } });
+    const r = await api('/api/state/wochenplan');
     if (r.ok) {
-      const remote = JSON.parse(await r.text());
-      if (remote.plans && (remote.updatedAt || 0) > (planData().updatedAt || 0)) {
-        localStorage.setItem(PLAN_KEY, JSON.stringify(remote));
+      const d = await r.json();
+      if (d.value && d.value.plans && (d.updatedAt || 0) > (planData().updatedAt || 0)) {
+        localStorage.setItem(PLAN_KEY, JSON.stringify({ ...d.value, updatedAt: d.updatedAt }));
         if ($('tab-plan').classList.contains('active')) renderPlan();
       }
     }
@@ -872,22 +827,12 @@ async function planPull() {
   planBusy = false;
 }
 async function planPush() {
-  if (planBusy) return;
-  const token = localStorage.getItem(TKEY);
-  if (!token || !navigator.onLine) return;
+  if (planBusy || !localStorage.getItem(AUTH_KEY) || !navigator.onLine) return;
   planBusy = true;
   try {
     const p = planData(); p.updatedAt = Date.now(); p.by = userName();
-    const head = await api('/repos/' + REPO.owner + '/' + REPO.repo + '/contents/' + PLAN_FILE + '?ref=main');
-    let sha;
-    if (head.ok) sha = (await head.json()).sha;
-    else if (head.status !== 404) throw new Error('GitHub ' + head.status);
-    const put = await api('/repos/' + REPO.owner + '/' + REPO.repo + '/contents/' + PLAN_FILE, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: 'Wochenplan aktualisiert', content: b64(JSON.stringify(p)), sha: sha, branch: 'main' })
-    });
-    if (put.ok) { localStorage.setItem(PLAN_KEY, JSON.stringify(p)); planDirty = false; }
+    const r = await api('/api/state/wochenplan', { method: 'PUT', body: JSON.stringify({ value: p }) });
+    if (r.ok) { localStorage.setItem(PLAN_KEY, JSON.stringify(p)); planDirty = false; }
   } catch (e) {}
   planBusy = false;
 }
@@ -895,44 +840,30 @@ function listData() {
   try { return JSON.parse(localStorage.getItem('rezepte-list-v1') || 'null') || { updatedAt: 0, sel: {}, chk: [] }; } catch (e) { return { updatedAt: 0, sel: {}, chk: [] }; }
 }
 async function listPull() {
-  if (listBusy || listDirty) return;
-  const token = localStorage.getItem(TKEY);
-  if (!token || !navigator.onLine) return;
+  if (listBusy || listDirty || !localStorage.getItem(AUTH_KEY) || !navigator.onLine) return;
   listBusy = true;
   try {
-    const r = await api('/repos/' + REPO.owner + '/' + REPO.repo + '/contents/' + LIST_FILE + '?ref=main',
-      { headers: { Accept: 'application/vnd.github.raw' } });
+    const r = await api('/api/state/rezepte-list');
     if (r.ok) {
-      const remote = JSON.parse(await r.text());
-      if ((remote.updatedAt || 0) > (listData().updatedAt || 0)) {
-        localStorage.setItem(SEL_KEY, JSON.stringify(remote.sel || {}));
-        localStorage.setItem(CHK_KEY, JSON.stringify(remote.chk || []));
-        localStorage.setItem('rezepte-list-v1', JSON.stringify(remote));
+      const d = await r.json();
+      if (d.value && (d.updatedAt || 0) > (listData().updatedAt || 0)) {
+        localStorage.setItem(SEL_KEY, JSON.stringify(d.value.sel || {}));
+        localStorage.setItem(CHK_KEY, JSON.stringify(d.value.chk || []));
+        localStorage.setItem('rezepte-list-v1', JSON.stringify({ ...d.value, updatedAt: d.updatedAt }));
         if ($('tab-shop').classList.contains('active')) renderShop();
         renderGrid();
-        toast('Liste aktualisiert' + (remote.by ? ' von ' + remote.by : ''));
       }
     }
   } catch (e) {}
   listBusy = false;
 }
 async function listPush() {
-  if (listBusy) return;
-  const token = localStorage.getItem(TKEY);
-  if (!token || !navigator.onLine) return;
+  if (listBusy || !localStorage.getItem(AUTH_KEY) || !navigator.onLine) return;
   listBusy = true;
   try {
     const d = { updatedAt: Date.now(), by: userName(), sel: selMap(), chk: chkArr() };
-    const head = await api('/repos/' + REPO.owner + '/' + REPO.repo + '/contents/' + LIST_FILE + '?ref=main');
-    let sha;
-    if (head.ok) sha = (await head.json()).sha;
-    else if (head.status !== 404) throw new Error('GitHub ' + head.status);
-    const put = await api('/repos/' + REPO.owner + '/' + REPO.repo + '/contents/' + LIST_FILE, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: 'Einkaufsliste aktualisiert', content: b64(JSON.stringify(d)), sha: sha, branch: 'main' })
-    });
-    if (put.ok) { localStorage.setItem('rezepte-list-v1', JSON.stringify(d)); listDirty = false; }
+    const r = await api('/api/state/rezepte-list', { method: 'PUT', body: JSON.stringify({ value: d }) });
+    if (r.ok) { localStorage.setItem('rezepte-list-v1', JSON.stringify(d)); listDirty = false; }
   } catch (e) {}
   listBusy = false;
 }
@@ -1016,6 +947,7 @@ $('planClear').addEventListener('click', () => {
   renderPlan(); planPush();
   toast('Plan geleert');
 });
+
 /* ---------- Notizen-Renderer ---------- */
 function notesToHtml(text) {
   let out = '', inList = false;
@@ -1023,17 +955,17 @@ function notesToHtml(text) {
     const l = raw.trim();
     if (l.startsWith('###')) { if (inList) { out += '</ul>'; inList = false; } out += '<h4>' + esc(l.replace(/^#+\s*/, '')) + '</h4>'; }
     else if (l.startsWith('- ')) { if (!inList) { out += '<ul>'; inList = true; } out += '<li>' + esc(l.slice(2)) + '</li>'; }
-    else if (l.startsWith('#')) { /* Überschrift selbst überspringen */ }
+    else if (l.startsWith('#')) { }
     else if (l) { if (inList) { out += '</ul>'; inList = false; } out += '<p>' + esc(l) + '</p>'; }
     else if (inList) { out += '</ul>'; inList = false; }
   }
   if (inList) out += '</ul>';
   return out;
 }
+
 /* ---------- Einkaufsliste ---------- */
 const SEL_KEY = 'rezepte-einkauf-sel-v1';
 const CHK_KEY = 'rezepte-einkauf-chk-v1';
-const LIST_FILE = 'plan/einkaufsliste.json';
 let listDirty = false, listBusy = false, listPushT = null;
 function listMarkDirty() {
   listDirty = true;
@@ -1154,15 +1086,8 @@ $('shopClear').addEventListener('click', () => {
   renderShop();
   toast('Einkaufsliste geleert');
 });
-/* ---------- Token ---------- */
-$('sSave').addEventListener('click', () => {
-  const t = $('sToken').value.trim();
-  if (!t) { toast('Kein Token eingegeben'); return; }
-  localStorage.setItem(TKEY, t); $('sToken').value = '';
-  toast('Token gespeichert – synchronisiere …');
-  sync();
-});
-$('sDel').addEventListener('click', () => { localStorage.removeItem(TKEY); toast('Token gelöscht'); location.reload(); });
+
+/* ---------- Profil ---------- */
 function userFillSettings() { const s = $('sName'); if (s) s.value = userGet().name || ''; }
 $('sNameSave').addEventListener('click', () => {
   userSet($('sName').value);
@@ -1171,7 +1096,7 @@ $('sNameSave').addEventListener('click', () => {
   userUpdateHeader();
 });
 
-/* ---------- Rezept anlegen (online: Commit, offline: Puffer) ---------- */
+/* ---------- Rezept anlegen (online: D1, offline: Puffer) ---------- */
 function slugify(title) {
   const map = { ä: 'ae', ö: 'oe', ü: 'ue', Ä: 'ae', Ö: 'oe', Ü: 'ue', ß: 'ss' };
   return title.replace(/[äöüÄÖÜß]/g, c => map[c]).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'rezept';
@@ -1228,9 +1153,7 @@ function formToRecipe() {
   const nv = $('nNot').value.trim(); const mdNotiz = nv ? '\n## Notizen\n\n' + nv : '';
   const slug = slugify($('nTitle').value);
   const baseFile = editFile || ('recipes/' + slug + '.md');
-  const imgPath = editFile ? editFile.replace('recipes/', 'assets/').replace(/\.md$/, '.jpg') : ('assets/' + slug + '.jpg');
-  if (newImage) meta += `\nbild: ${imgPath}`;
-  else if (editBild) meta += `\nbild: ${editBild}`;
+  if (editBild && !newImage) meta += `\nbild: ${editBild}`;
   return { file: baseFile,
     md: `---\n${meta}\n---\n\n## Zutaten\n\n${zut}\n\n## Zubereitung\n\n${zub}\n${mdNotiz}\n`,
     title: $('nTitle').value.trim(),
@@ -1238,44 +1161,27 @@ function formToRecipe() {
     allowOverwrite: !!editFile };
 }
 async function commitRecipe(item) {
-  const token = localStorage.getItem(TKEY);
-  if (!token) throw new Error('Kein Token hinterlegt');
-  if (item.img) {
-    const imgPath = item.file.replace('recipes/', 'assets/').replace(/\.md$/, '.jpg');
-    const ih = await api('/repos/' + REPO.owner + '/' + REPO.repo + '/contents/' + encodeURIComponent(imgPath) + '?ref=main');
-    let isha;
-    if (ih.ok) isha = (await ih.json()).sha;
-    else if (ih.status !== 404) throw new Error('Foto-Check GitHub ' + ih.status);
-    const iput = await api('/repos/' + REPO.owner + '/' + REPO.repo + '/contents/' + encodeURIComponent(imgPath), {
-      method: 'PUT',
-      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: 'Rezeptfoto: ' + item.title, content: item.img.split(',')[1], sha: isha, branch: 'main' })
-    });
-    if (!iput.ok) throw new Error('Foto-Upload GitHub ' + iput.status + ': ' + (await iput.text()).slice(0, 120));
-  }
-  const path = item.file;
-  const head = await api(`/repos/${REPO.owner}/${REPO.repo}/contents/${encodeURIComponent(path)}?ref=main`);
-  let sha;
-  if (head.ok) {
-    if (!item.allowOverwrite) return { needsConfirm: true };
-    sha = (await head.json()).sha;
-  } else if (head.status !== 404) throw new Error('GitHub ' + head.status);
-  const put = await api(`/repos/${REPO.owner}/${REPO.repo}/contents/${encodeURIComponent(path)}`, {
+  const token = localStorage.getItem(AUTH_KEY);
+  if (!token) throw new Error('Nicht angemeldet (Vorräte-App öffnen)');
+  const id = item.file.replace(/^recipes\//, '').replace(/\.md$/, '');
+  const parsed = mdToRecipe(id + '.md', item.md);
+  if (item.img) parsed.bild = item.img;
+  parsed.key = id;
+  parsed.upd = Date.now();
+  const r = await api('/api/data/plan', {
     method: 'PUT',
-    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: (item.allowOverwrite ? 'Rezept bearbeitet: ' : 'Neues Rezept: ') + item.title + (sha ? ' (überschrieben)' : ''),
-      content: window.btoa(unescape(encodeURIComponent(item.md))), sha, branch: 'main' })
+    body: JSON.stringify({ data: { items: [parsed], del: {} } })
   });
-  if (!put.ok) throw new Error('GitHub ' + put.status + ': ' + (await put.text()).slice(0, 150));
+  if (!r.ok) throw new Error('Server ' + r.status);
 }
 async function flushOutbox() {
   const box = outbox();
-  if (!box.length || !navigator.onLine || !localStorage.getItem(TKEY)) return;
+  if (!box.length || !navigator.onLine || !localStorage.getItem(AUTH_KEY)) return;
   let remaining = box.slice();
   for (const item of box) {
     try {
-      const r = await commitRecipe(item);
-      if (!r || !r.needsConfirm) remaining = remaining.filter(i => i !== item);
+      await commitRecipe(item);
+      remaining = remaining.filter(i => i !== item);
     } catch (e) { break; }
   }
   if (remaining.length < box.length) {
@@ -1291,26 +1197,20 @@ $('nSubmit').addEventListener('click', async () => {
   const item = formToRecipe();
   const btn = $('nSubmit'); btn.disabled = true; btn.textContent = 'Speichere …';
   try {
-    if (navigator.onLine && localStorage.getItem(TKEY)) {
-      const r = await commitRecipe(item);
-      if (r && r.needsConfirm) {
-        item.allowOverwrite = confirm(`Es gibt bereits ${item.file}. Überschreiben?`);
-        if (item.allowOverwrite) await commitRecipe(item); else throw new Error('Abgebrochen');
-      }
-      msg.className = 'msg ok'; msg.textContent = '✅ Rezept committed! Beim nächsten Sync erscheint es in der App.';
-      toast('Rezept committed ✅');
+    if (navigator.onLine && localStorage.getItem(AUTH_KEY)) {
+      await commitRecipe(item);
+      msg.className = 'msg ok'; msg.textContent = '✅ Rezept gespeichert!';
+      toast('Rezept gespeichert ✅');
+      sync();
     } else {
       const box = outbox(); box.push(item); outboxSave(box);
-      msg.className = 'msg ok'; msg.textContent = '📴 Offline gespeichert. Sobald du wieder online bist, wird es automatisch ins Repo committet.';
+      msg.className = 'msg ok'; msg.textContent = '📴 Offline gespeichert. Sobald du wieder online bist, wird es automatisch hochgeladen.';
       toast('Offline gepuffert, wird später hochgeladen');
     }
     resetFormFull(true);
   } catch (e) {
-    if (e.message === 'Abgebrochen') { msg.className = 'msg err'; msg.textContent = 'Abgebrochen.'; }
-    else {
-      const box = outbox(); box.push(item); outboxSave(box);
-      msg.className = 'msg err'; msg.textContent = 'Gespeichert, aber Commit fehlgeschlagen (' + e.message + '). Es bleibt lokal gepuffert und wird später automatisch versucht.';
-    }
+    const box = outbox(); box.push(item); outboxSave(box);
+    msg.className = 'msg err'; msg.textContent = 'Gespeichert, aber Upload fehlgeschlagen (' + e.message + '). Es bleibt lokal gepuffert.';
   }
   btn.disabled = false; btn.textContent = 'Rezept speichern';
   updateStats();
